@@ -1,1 +1,6 @@
 customtkinter>=5.2.0
+
+# Gmail API integration (optional — the local .mbox mode works without these)
+google-api-python-client>=2.120.0
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0

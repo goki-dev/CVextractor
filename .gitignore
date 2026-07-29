@@ -2,3 +2,11 @@
 .claude/
 __pycache__/
 *.pyc
+
+# Personal learning notes
+PYTHON_FOR_CSHARP_DEVS.md
+
+# Google OAuth secrets — NEVER commit these.
+# credentials.json is the OAuth client secret; token.json is a live grant on the mailbox.
+credentials.json
+token.json
