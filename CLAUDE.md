@@ -47,11 +47,11 @@ All Gmail API calls go through `_execute()`, which retries with exponential back
 ### `cv_extractor.py` — extraction logic + GUI
 
 - **`CVExtractor`** — takes any source + output dir, plus `on_progress` (log lines) and `on_fraction` (progress bar) callbacks, and a `strict` flag. Knows nothing about mbox, Gmail, or Tk. Per attachment it:
-  1. Filters by extension/MIME type (`CV_EXTENSIONS` / `CV_MIME_TYPES`).
+  1. Filters by extension/MIME type (`CV_EXTENSIONS` / `CV_MIME_TYPES`) and pins `safe_ext` — the extension that will actually be written — from whichever matched, via `MIME_TO_EXTENSION` if only the MIME type did. **Never taken from the sender's filename**, so a `resume.exe` sent with a forged `Content-Type: application/pdf` still lands as `.pdf`, not `.exe`.
   2. Applies the keyword heuristic (`_is_likely_cv`) against filename + subject using `CV_KEYWORDS`. `strict=False` short-circuits this to `True`.
   3. Fetches the payload — the first expensive step.
   4. Dedupes by SHA-256 of the payload (`seen_hashes`), so the same attachment forwarded across threads is saved once. Note this is per-instance: re-running does re-download.
-  5. Writes `{sender}_{original_filename}`, resolving collisions via `_unique_path` (`name_1.pdf`, `name_2.pdf`).
+  5. Writes `{sender}_{stem}{safe_ext}`, resolving collisions via `_unique_path` (`name_1.pdf`, `name_2.pdf`).
   6. Dumps metadata to `extraction_history.json` in the output folder.
 
   Note: `CONTENT_KEYWORDS` is defined but unused — content-based scoring isn't wired up, only filename/subject matching.
